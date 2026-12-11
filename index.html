@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c64f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1420" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fleet Km">
+<meta name="description" content="Private, offline fleet odometer log with service and end-of-life tracking">
+<title>Fleet Mileage</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon-64.png" alt="" width="28" height="28"><div><h1>Fleet Mileage</h1><p id="subtitle">Odometer log &amp; service tracker</p></div></div>
+  <button id="themeBtn" class="iconbtn" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span></button>
+</header>
+<main id="main">
+  <section id="tab-dash" class="tab" data-test="tab-dash"></section>
+  <section id="tab-log" class="tab" hidden data-test="tab-log"></section>
+  <section id="tab-hist" class="tab" hidden data-test="tab-hist"></section>
+  <section id="tab-fleet" class="tab" hidden data-test="tab-fleet"></section>
+</main>
+<nav class="tabbar" aria-label="Sections">
+  <button data-tab="dash" class="on"><span class="ti" aria-hidden="true">▦</span><span>Dashboard</span></button>
+  <button data-tab="log" class="primary"><span class="ti plus" aria-hidden="true">＋</span><span>Log km</span></button>
+  <button data-tab="hist"><span class="ti" aria-hidden="true">☰</span><span>History</span></button>
+  <button data-tab="fleet"><span class="ti" aria-hidden="true">⚙</span><span>Fleet</span></button>
+</nav>
+<dialog id="modal"><form method="dialog" id="modalForm"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileXlsx" accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<input type="file" id="fileJson" accept=".json,application/json" hidden>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
