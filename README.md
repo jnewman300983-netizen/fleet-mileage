@@ -1,13 +1,23 @@
 # Fleet Mileage
 
-A private, offline, phone-first odometer log for a vehicle fleet. It keeps the layout and formulas of a "Fleet Mileage Analysis" Excel workbook (Dashboard, Settings and Log sheets).
+Fleet Mileage is a phone-first odometer log for a vehicle fleet that also works offline. It mirrors the layout and formulas of a "Fleet Mileage Analysis" workbook, which has Dashboard, Settings and Log sheets. It runs in one of two modes.
 
-- **Log km:** pick a vehicle, enter the odometer reading and date, and flip the Service switch if it was serviced.
-- **Dashboard:** current km, total driven, trips, average per trip, days tracked, average daily and projected annual km, last and next service, km until service, status, EOL target, km until EOL, years left and projected EOL date.
-- **History:** search, filter, edit and delete readings.
-- **Fleet:** add, edit and remove vehicles; import and export .xlsx, CSV and JSON backups.
+- **Local mode** is the default. All data stays in the browser on this device, and you can import or export the .xlsx workbook.
+- **Google Sheets mode** connects the app to your own Google Sheet through `apps-script/Code.gs`, a Google Apps Script web app. Drivers submit mileage from a shared link or QR code. The fleet admin unlocks the live dashboard, history and fleet management with a PIN.
 
-All data stays in your browser (localStorage). Nothing is uploaded, and the app makes no network requests. The repo holds no fleet data.
+## Connect a Google Sheet
+1. Open the workbook in Google Sheets and choose **File › Save as Google Sheets**.
+2. Go to **Extensions › Apps Script** and paste in [`apps-script/Code.gs`](apps-script/Code.gs). **Change `ADMIN_PIN`**; `DRIVER_CODE` is optional. Then save.
+3. Choose **Deploy › New deployment › Web app**. Set Execute as to *Me* and Who has access to *Anyone*, then deploy and authorise.
+4. In the app, open **Setup**, paste the Web app URL (it ends in `/exec`), tap **Connect** and unlock with your PIN.
+5. Share the **Driver link** or QR code with drivers.
 
-The app bundles SheetJS Community Edition (Apache-2.0), with its licence in `vendor/xlsx-LICENSE.txt`.
+## How it works
+- The app calls the script with POST requests sent as `text/plain` JSON, so the browser sends no CORS preflight request.
+- Every write is protected by LockService, so readings submitted at the same moment can't overwrite each other.
+- Before changing or deleting a row, the script checks that the row is still the one you picked.
+- Too many wrong admin PINs lock admin for 10 minutes.
+- If a phone has no signal, the reading waits on the phone and syncs once it's back online.
+
+The repo holds no fleet data. Bundled libraries: SheetJS CE (Apache-2.0) and qrcode-generator (MIT).
 

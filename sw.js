@@ -1,6 +1,6 @@
 /* Fleet Mileage service worker – offline app shell only. Never stores fleet data (that lives in localStorage). */
-const CACHE='fleet-mileage-d03c9ac402';
-const ASSETS=["./","./app.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-64.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest","./style.css","./vendor/xlsx.full.min.js"];
+const CACHE='fleet-mileage-51862bdd1d';
+const ASSETS=["./","./app.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-64.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest","./style.css","./vendor/qrcode.js","./vendor/xlsx.full.min.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fleet-mileage-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
